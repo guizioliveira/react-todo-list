@@ -11,7 +11,11 @@ interface ITaskList {
 export function TaskList({ tasks, updateTaskStatus, deleteTask }: ITaskList) {
   const [animateRef] = useAutoAnimate()
 
-  return tasks.length > 0 ? (
+  if (tasks.length === 0) {
+    return <EmptyList />
+  }
+
+  return (
     <div className="mb-4 space-y-3" ref={animateRef}>
       {tasks
         .sort((a, b) => {
@@ -31,7 +35,5 @@ export function TaskList({ tasks, updateTaskStatus, deleteTask }: ITaskList) {
           />
         ))}
     </div>
-  ) : (
-    <EmptyList />
   )
 }
