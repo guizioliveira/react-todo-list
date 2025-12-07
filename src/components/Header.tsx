@@ -1,9 +1,11 @@
-import logo from '../assets/logo.svg'
+import logo from "@/assets/logo.svg"
 
 export function Header() {
   return (
-    <div className="w-full h-[200px] flex items-center justify-center bg-zinc-950">
-      <img src={logo} alt="" />
+    <div className="flex h-[200px] w-full items-center justify-center bg-zinc-950">
+      <picture>
+        <img alt="" height={48} src={logo} width={126} />
+      </picture>
     </div>
   )
 }
