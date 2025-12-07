@@ -1,22 +1,15 @@
-import { useAutoAnimate } from "@formkit/auto-animate/react"
 import { PlusCircle } from "phosphor-react"
 import { type FormEvent, useState } from "react"
 import { v4 as uuidv4 } from "uuid"
 import { tasks as mockedTasks } from "@/__mocks/tasks"
-import { EmptyList } from "@/components/empty-list"
 import { Header } from "@/components/header"
-import { TaskItem, type TTask } from "@/components/task-item"
+import type { TTask } from "@/components/task-item"
+import { TaskList } from "@/components/task-lists"
 import { TaskTracker } from "@/components/task-tracker"
 
 export function App() {
   const [tasks, setTasks] = useState<TTask[]>(mockedTasks)
   const [newTask, setNewTask] = useState<string>("")
-
-  const [animateRef] = useAutoAnimate()
-
-  const completedTasks = tasks.filter(
-    (task) => task.isCompleted === true
-  ).length
 
   function handleCreateNewTask(event: FormEvent) {
     event.preventDefault()
@@ -84,36 +77,14 @@ export function App() {
           </button>
         </form>
 
-        <TaskTracker
-          completedTaskes={completedTasks}
-          tasksCounter={tasks.length}
-        />
+        <TaskTracker tasks={tasks} />
 
         <div className="mt-6">
-          {tasks.length > 0 ? (
-            <div className="mb-4 space-y-3" ref={animateRef}>
-              {tasks
-                .sort((a, b) => {
-                  if (a.isCompleted !== b.isCompleted) {
-                    return b.isCompleted ? -1 : 1
-                  }
-                  return (
-                    new Date(b.createdAt).getTime() -
-                    new Date(a.createdAt).getTime()
-                  )
-                })
-                .map((task) => (
-                  <TaskItem
-                    changeStatus={handleUpdateTaskStatus}
-                    deleteTask={handleDeleteTask}
-                    key={task.id}
-                    task={task}
-                  />
-                ))}
-            </div>
-          ) : (
-            <EmptyList />
-          )}
+          <TaskList
+            deleteTask={handleDeleteTask}
+            tasks={tasks}
+            updateTaskStatus={handleUpdateTaskStatus}
+          />
         </div>
       </main>
     </>
