@@ -1,21 +1,21 @@
-import { FormEvent, useState } from 'react'
-import { v4 as uuidv4 } from 'uuid'
-import { useAutoAnimate } from '@formkit/auto-animate/react'
-import { PlusCircle } from 'phosphor-react'
-import { Header } from './components/Header'
-import { EmptyList } from './components/Lists/EmptyList'
-import { Task, TaskType } from './components/Lists/Task'
-import { TaskTracker } from './components/Lists/TaskTracker'
-import { mockedTasks } from './mockTasks'
+import { useAutoAnimate } from "@formkit/auto-animate/react"
+import { PlusCircle } from "phosphor-react"
+import { type FormEvent, useState } from "react"
+import { v4 as uuidv4 } from "uuid"
+import { tasks as mockedTasks } from "@/__mocks/tasks"
+import { EmptyList } from "@/components/empty-list"
+import { Header } from "@/components/header"
+import { TaskItem, type TTask } from "@/components/task-item"
+import { TaskTracker } from "@/components/task-tracker"
 
 export function App() {
-  const [tasks, setTasks] = useState<TaskType[]>(mockedTasks)
-  const [newTask, setNewTask] = useState<string>('')
+  const [tasks, setTasks] = useState<TTask[]>(mockedTasks)
+  const [newTask, setNewTask] = useState<string>("")
 
   const [animateRef] = useAutoAnimate()
 
   const completedTasks = tasks.filter(
-    (task) => task.isCompleted === true,
+    (task) => task.isCompleted === true
   ).length
 
   function handleCreateNewTask(event: FormEvent) {
@@ -32,7 +32,7 @@ export function App() {
         },
       ])
     }
-    setNewTask('')
+    setNewTask("")
   }
 
   function handleUpdateNewTaskValue(event: FormEvent<HTMLInputElement>) {
@@ -54,7 +54,7 @@ export function App() {
   function handleDeleteTask(taskId: string) {
     const tasksWithoutDeleteId = tasks.filter((task) => task.id !== taskId)
 
-    if (!confirm('Are you sure you want to delete this task?')) {
+    if (!confirm("Are you sure you want to delete this task?")) {
       return
     }
     setTasks(tasksWithoutDeleteId)
@@ -63,21 +63,21 @@ export function App() {
   return (
     <>
       <Header />
-      <main className="w-full mx-auto p-6 md:max-w-screen-md md:px-0">
+      <main className="mx-auto w-full p-6 md:max-w-screen-md md:px-0">
         <form
+          className="-mt-[3.4rem] mb-16 flex gap-2"
           onSubmit={handleCreateNewTask}
-          className="flex gap-2 -mt-[3.4rem] mb-16"
         >
           <input
-            className="w-full bg-zinc-800 p-4 rounded-lg border border-zinc-950"
+            className="w-full rounded-lg border border-zinc-950 bg-zinc-800 p-4"
+            onChange={handleUpdateNewTaskValue}
             placeholder="Add a new task..."
             value={newTask}
-            onChange={handleUpdateNewTaskValue}
           />
           <button
-            className="flex rounded-lg bg-sky-700 p-4 gap-2 items-center font-bold disabled:opacity-70"
-            type="submit"
+            className="flex items-center gap-2 rounded-lg bg-sky-700 p-4 font-bold disabled:opacity-70"
             disabled={!newTask.trim().length}
+            type="submit"
           >
             Add
             <PlusCircle weight="bold" />
@@ -85,13 +85,13 @@ export function App() {
         </form>
 
         <TaskTracker
-          tasksCounter={tasks.length}
           completedTaskes={completedTasks}
+          tasksCounter={tasks.length}
         />
 
         <div className="mt-6">
           {tasks.length > 0 ? (
-            <div ref={animateRef} className="space-y-3 mb-4">
+            <div className="mb-4 space-y-3" ref={animateRef}>
               {tasks
                 .sort((a, b) => {
                   if (a.isCompleted !== b.isCompleted) {
@@ -102,16 +102,14 @@ export function App() {
                     new Date(a.createdAt).getTime()
                   )
                 })
-                .map((task) => {
-                  return (
-                    <Task
-                      key={task.id}
-                      task={task}
-                      changeStatus={handleUpdateTaskStatus}
-                      deleteTask={handleDeleteTask}
-                    />
-                  )
-                })}
+                .map((task) => (
+                  <TaskItem
+                    changeStatus={handleUpdateTaskStatus}
+                    deleteTask={handleDeleteTask}
+                    key={task.id}
+                    task={task}
+                  />
+                ))}
             </div>
           ) : (
             <EmptyList />
