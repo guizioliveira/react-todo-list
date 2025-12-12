@@ -1,90 +1,19 @@
-import { PlusCircle } from "phosphor-react"
-import { type FormEvent, useState } from "react"
-import { v4 as uuidv4 } from "uuid"
-import { tasks as mockedTasks } from "@/__mocks/tasks"
+import { Form } from "@/components/form"
 import { Header } from "@/components/header"
-import type { TTask } from "@/components/task-item"
 import { TaskList } from "@/components/task-lists"
-import { TaskTracker } from "@/components/task-tracker"
+import { Tracker } from "@/components/tracker"
 
 export function App() {
-  const [tasks, setTasks] = useState<TTask[]>(mockedTasks)
-  const [newTask, setNewTask] = useState<string>("")
-
-  function handleCreateNewTask(event: FormEvent) {
-    event.preventDefault()
-
-    if (newTask.trim().length !== 0) {
-      setTasks([
-        ...tasks,
-        {
-          id: uuidv4(),
-          description: newTask,
-          isCompleted: false,
-          createdAt: new Date(),
-        },
-      ])
-    }
-    setNewTask("")
-  }
-
-  function handleUpdateNewTaskValue(event: FormEvent<HTMLInputElement>) {
-    const currentTask = event.currentTarget.value
-    setNewTask(currentTask)
-  }
-
-  function handleUpdateTaskStatus(taskId: string) {
-    const tasksFilteredById = tasks.map((task) => {
-      if (task.id === taskId) {
-        return { ...task, isCompleted: !task.isCompleted }
-      }
-      return task
-    })
-
-    setTasks(tasksFilteredById)
-  }
-
-  function handleDeleteTask(taskId: string) {
-    const tasksWithoutDeleteId = tasks.filter((task) => task.id !== taskId)
-
-    if (!confirm("Are you sure you want to delete this task?")) {
-      return
-    }
-    setTasks(tasksWithoutDeleteId)
-  }
-
   return (
     <>
       <Header />
       <main className="mx-auto w-full p-6 md:max-w-screen-md md:px-0">
-        <form
-          className="-mt-[3.4rem] mb-16 flex gap-2"
-          onSubmit={handleCreateNewTask}
-        >
-          <input
-            className="w-full rounded-lg border border-zinc-950 bg-zinc-800 p-4"
-            onChange={handleUpdateNewTaskValue}
-            placeholder="Add a new task..."
-            value={newTask}
-          />
-          <button
-            className="flex items-center gap-2 rounded-lg bg-sky-700 p-4 font-bold disabled:opacity-70"
-            disabled={!newTask.trim().length}
-            type="submit"
-          >
-            Add
-            <PlusCircle weight="bold" />
-          </button>
-        </form>
+        <Form />
 
-        <TaskTracker tasks={tasks} />
+        <Tracker />
 
         <div className="mt-6">
-          <TaskList
-            deleteTask={handleDeleteTask}
-            tasks={tasks}
-            updateTaskStatus={handleUpdateTaskStatus}
-          />
+          <TaskList />
         </div>
       </main>
     </>

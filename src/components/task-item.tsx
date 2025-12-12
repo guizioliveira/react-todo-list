@@ -1,29 +1,35 @@
 import * as Checkbox from "@radix-ui/react-checkbox"
 import { Check, Trash } from "phosphor-react"
-
-export type TTask = {
-  id: string
-  description: string
-  isCompleted: boolean
-  createdAt: Date
-  completedAt?: Date
-}
+import { useAppDispatch } from "@/app/store/hooks"
+import {
+  removeTask,
+  type TTask,
+  toggleTaskStatus,
+} from "@/app/store/task-slices"
 
 interface ITaskProps {
   task: TTask
-  changeStatus: (id: string) => void
-  deleteTask: (id: string) => void
 }
 
-export function TaskItem({ task, changeStatus, deleteTask }: ITaskProps) {
+export function TaskItem({ task }: ITaskProps) {
+  const dispatch = useAppDispatch()
+
+  function confirmDeletation() {
+    if (!confirm("Are you sure you want to delete this task?")) {
+      return
+    }
+
+    dispatch(removeTask(task.id))
+  }
+
   return (
     <div className="flex w-full items-start justify-between gap-3 rounded-lg border border-zinc-700 bg-zinc-800 p-4">
-      <div className="flex gap-3">
+      <div className="flex flex-1 gap-3">
         <Checkbox.Root
           checked={task.isCompleted}
-          className={`h-6 w-6 rounded-full focus:outline-none ${task.isCompleted ? "border-none" : "border-2 border-sky-500"}`}
+          className={`h-6 w-6 cursor-pointer rounded-full ${task.isCompleted ? "border-none" : "border-2 border-sky-500"}`}
           id={`checkout-${task.id}`}
-          onCheckedChange={() => changeStatus(task.id)}
+          onCheckedChange={() => dispatch(toggleTaskStatus(task.id))}
         >
           <Checkbox.Indicator className="flex h-6 w-6 items-center justify-center rounded-full bg-violet-500">
             <Check />
@@ -37,8 +43,8 @@ export function TaskItem({ task, changeStatus, deleteTask }: ITaskProps) {
         </label>
       </div>
       <button
-        className="text-zinc-500 hover:text-red-400"
-        onClick={() => deleteTask(task.id)}
+        className="cursor-pointer rounded-md text-zinc-500 hover:text-red-400"
+        onClick={confirmDeletation}
         title="Delete"
         type="button"
       >

@@ -1,10 +1,8 @@
-import type { TTask } from "./task-item"
+import { useAppSelector } from "@/app/store/hooks"
 
-interface ITaskTrackerProps {
-  tasks: TTask[]
-}
+export function Tracker() {
+  const tasks = useAppSelector((state) => state.taskReducer.items)
 
-export function TaskTracker({ tasks }: ITaskTrackerProps) {
   const tasksCounter = tasks.length
   const completedTasks = tasks.filter(
     (task) => task.isCompleted === true
