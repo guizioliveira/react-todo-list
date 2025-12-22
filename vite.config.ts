@@ -4,11 +4,12 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
     },
   },
+  base: command === "build" ? '/react-todo-list/' : '/',
   plugins: [react(), tailwindcss()],
-});
+}));
