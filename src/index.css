@@ -6,7 +6,11 @@
 
 button,
 input {
-  @apply focus:outline-2 focus:outline-offset-2 outline-sky-500;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
+}
+
+input {
+  @apply focus:outline-0 focus:border focus:border-sky-500;
 }
 
 @media (max-width: 768px) {

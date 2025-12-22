@@ -30,7 +30,7 @@ export function Form() {
         value={newTask}
       />
       <button
-        className="flex items-center gap-2 rounded-lg bg-sky-700 p-4 font-bold disabled:opacity-70"
+        className="flex not-disabled:cursor-pointer items-center gap-2 rounded-lg bg-sky-700 p-4 font-bold not-disabled:hover:bg-sky-600 disabled:opacity-70"
         disabled={!newTask.trim().length}
         type="submit"
       >
